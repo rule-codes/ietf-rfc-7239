@@ -10,18 +10,30 @@ extension IETF.RFC.`7239` {
         public init(_ pairs: [Pair] = []) throws(IETF.RFC.`7239`.Error) {
             var seen: Swift.Set<Swift.String> = []
             for pair in pairs {
-                if case .extension(let name, let value) = pair {
+                switch pair {
+                case .extension(let name, let value):
                     guard !["for", "by", "host", "proto"].contains(name.description.lowercased()) else {
                         throw .reserved(name.description)
                     }
-                    guard value.utf8.allSatisfy({ $0 == 0x09 || ($0 >= 0x20 && $0 != 0x7F) }) else {
-                        throw .value(value)
-                    }
+                    guard Self.isWritable(value) else { throw .value(value) }
+
+                case .host(let host):
+                    if let name = host.host.registeredNameValue, !Self.isWritable(name) { throw .host(name) }
+
+                case .for, .by, .proto:
+                    break
                 }
                 guard seen.insert(pair.name.lowercased()).inserted else { throw .repeated(pair.name) }
             }
             self.pairs = pairs
         }
+    }
+}
+
+extension IETF.RFC.`7239`.Element {
+
+    private static func isWritable(_ value: Swift.String) -> Swift.Bool {
+        value.utf8.allSatisfy { $0 == 0x09 || ($0 >= 0x20 && $0 != 0x7F) }
     }
 }
 

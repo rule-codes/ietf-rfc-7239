@@ -9,7 +9,7 @@ extension IETF.RFC.`7239` {
         private var rest: Swift.ArraySlice<Byte>
 
         init(_ line: Swift.String) {
-            rest = line.utf8.map { Byte(bitPattern: $0) }[...]
+            rest = Swift.ArraySlice(line.utf8.lazy.map { Byte(bitPattern: $0) })
         }
     }
 }
@@ -17,9 +17,7 @@ extension IETF.RFC.`7239` {
 extension IETF.RFC.`7239`.Reader {
 
     mutating func next() throws(IETF.RFC.`7239`.Error) -> IETF.RFC.`7239`.Element? {
-        while let byte = rest.first?.bitPattern, byte == 0x2C || byte == 0x20 || byte == 0x09 {
-            rest.removeFirst()
-        }
+        rest = rest.drop { $0.bitPattern == 0x2C || $0.bitPattern == 0x20 || $0.bitPattern == 0x09 }
         guard !rest.isEmpty else { return nil }
         var pairs: [IETF.RFC.`7239`.Pair] = []
         while true {
@@ -27,11 +25,9 @@ extension IETF.RFC.`7239`.Reader {
                 pairs.append(try pair())
             }
             guard rest.first?.bitPattern == 0x3B else { break }
-            rest.removeFirst()
+            rest = rest.dropFirst()
         }
-        while let byte = rest.first?.bitPattern, byte == 0x20 || byte == 0x09 {
-            rest.removeFirst()
-        }
+        rest = rest.drop { $0.bitPattern == 0x20 || $0.bitPattern == 0x09 }
         guard rest.isEmpty || rest.first?.bitPattern == 0x2C else { throw .unexpected }
         return try IETF.RFC.`7239`.Element(pairs)
     }
@@ -39,7 +35,7 @@ extension IETF.RFC.`7239`.Reader {
     private mutating func pair() throws(IETF.RFC.`7239`.Error) -> IETF.RFC.`7239`.Pair {
         let name = IETF.RFC.`9110`.Token(unchecked: token())
         guard rest.first?.bitPattern == 0x3D else { throw .unexpected }
-        rest.removeFirst()
+        rest = rest.dropFirst()
         if rest.first?.bitPattern == 0x22 {
             return try IETF.RFC.`7239`.Pair(name: name, value: quoted())
         }
@@ -58,7 +54,7 @@ extension IETF.RFC.`7239`.Reader {
 
     private mutating func token() -> Swift.String {
         let read = rest.prefix { IETF.RFC.`9110`.Token.isTchar($0.bitPattern) }
-        rest.removeFirst(read.count)
+        rest = rest.dropFirst(read.count)
         return Swift.String(decoding: read.map(\.bitPattern), as: Swift.UTF8.self)
     }
 }

@@ -10,7 +10,7 @@ extension IETF.RFC.`7239`.Pair: Swift.CustomStringConvertible {
         do throws(IETF.RFC.`9110`.QuotedString.Error) {
             try IETF.RFC.`9110`.QuotedString.coder.serialize(value, into: &quoted)
         } catch {
-            preconditionFailure("an element holds no control character")
+            return "\(name)=\(value)"
         }
         return "\(name)=\(Swift.String(decoding: quoted.map(\.bitPattern), as: Swift.UTF8.self))"
     }
