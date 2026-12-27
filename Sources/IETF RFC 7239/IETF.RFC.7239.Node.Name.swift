@@ -4,7 +4,7 @@ public import IETF_RFC_791
 
 extension IETF.RFC.`7239`.Node {
 
-    @frozen public enum Name: Swift.Hashable, Swift.Sendable {
+    @frozen public enum Name: Swift.Hashable {
 
         case ipv4(IETF.RFC.`791`.IPv4.Address)
 

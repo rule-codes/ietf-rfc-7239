@@ -1,6 +1,6 @@
 extension IETF.RFC.`7239` {
 
-    @frozen public struct Node: Swift.Hashable, Swift.Sendable {
+    @frozen public struct Node: Swift.Hashable {
 
         public let name: Name
 

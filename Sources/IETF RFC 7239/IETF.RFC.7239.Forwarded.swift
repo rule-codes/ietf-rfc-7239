@@ -3,7 +3,7 @@ public import IETF_RFC_9110
 
 extension IETF.RFC.`7239` {
 
-    @frozen public struct Forwarded: Swift.Hashable, Swift.Sendable {
+    @frozen public struct Forwarded: Swift.Hashable {
 
         public var elements: [Element]
 

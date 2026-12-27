@@ -3,7 +3,7 @@ public import IETF_RFC_9110
 
 extension IETF.RFC.`7239` {
 
-    @frozen public struct Element: Swift.Hashable, Swift.Sendable {
+    @frozen public struct Element: Swift.Hashable {
 
         public let pairs: [Pair]
 

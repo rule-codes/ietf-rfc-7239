@@ -3,7 +3,7 @@ public import IETF_RFC_3986
 
 extension IETF.RFC.`7239`.Node {
 
-    @frozen public enum Port: Swift.Hashable, Swift.Sendable {
+    @frozen public enum Port: Swift.Hashable {
 
         case number(IETF.RFC.`3986`.URI.Port)
 

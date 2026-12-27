@@ -1,7 +1,7 @@
 extension IETF.RFC.`7239` {
 
     // UNFROZEN: errors gain cases as the reader grows.
-    public enum Error: Swift.Error, Hashable, Sendable {
+    public enum Error: Swift.Error, Hashable {
 
         case unexpected
 

@@ -1,6 +1,6 @@
 extension IETF.RFC.`7239` {
 
-    @frozen public struct Obfuscated: Swift.Hashable, Swift.Sendable {
+    @frozen public struct Obfuscated: Swift.Hashable {
 
         public let rawValue: Swift.String
 
