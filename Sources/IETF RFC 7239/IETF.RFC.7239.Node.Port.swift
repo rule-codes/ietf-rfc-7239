@@ -24,7 +24,7 @@ extension IETF.RFC.`7239`.Node.Port {
         }
         guard text.utf8.count <= 5 else { throw .port(text) }
         do throws(IETF.RFC.`3986`.URI.Port.Error) {
-            self = .number(try IETF.RFC.`3986`.URI.Port(ascii: text.utf8.map { Byte(bitPattern: $0) }))
+            self = .number(try IETF.RFC.`3986`.URI.Port(ascii: [Byte](utf8: text)))
         } catch {
             throw .port(text)
         }

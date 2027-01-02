@@ -27,7 +27,7 @@ extension IETF.RFC.`7239`.Forwarded {
         for line in lines {
             var reader = IETF.RFC.`7239`.Reader(line)
             while let element = try reader.next() {
-                guard Cardinal(Swift.UInt(elements.count)) < limit else { throw .limit(line) }
+                guard Cardinal(counting: elements) < limit else { throw .limit(line) }
                 elements.append(element)
             }
         }

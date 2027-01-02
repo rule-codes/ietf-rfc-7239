@@ -12,6 +12,6 @@ extension IETF.RFC.`7239`.Pair: Swift.CustomStringConvertible {
         } catch {
             return "\(name)=\(value)"
         }
-        return "\(name)=\(Swift.String(decoding: quoted.map(\.bitPattern), as: Swift.UTF8.self))"
+        return "\(name)=\(Swift.String(decoding: quoted, as: Swift.UTF8.self))"
     }
 }

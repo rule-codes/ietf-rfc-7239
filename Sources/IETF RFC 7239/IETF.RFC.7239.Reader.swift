@@ -55,6 +55,6 @@ extension IETF.RFC.`7239`.Reader {
     private mutating func token() -> Swift.String {
         let read = rest.prefix { IETF.RFC.`9110`.Token.isTchar($0.bitPattern) }
         rest = rest.dropFirst(read.count)
-        return Swift.String(decoding: read.map(\.bitPattern), as: Swift.UTF8.self)
+        return Swift.String(decoding: read, as: Swift.UTF8.self)
     }
 }
